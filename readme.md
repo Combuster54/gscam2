@@ -7,7 +7,7 @@ docker build --pull --no-cache --build-arg TARGET_ROS_DISTRO=humble --tag gscam2
 
 ### Correr docker 
 
-docker run --rm -it --name gscam2   --network host   -e ROS_DOMAIN_ID=1  -v /root/gscam_ws/:/ws   gscam2:humble /bin/bash
+docker run --rm -it --name gscam2   --network host -v /root/gscam_ws/:/ws   gscam2:humble /bin/bash
 
 ## Definir la canaleta para gscam2
 export GSCAM_CONFIG='udpsrc port=5600 \
@@ -26,3 +26,7 @@ ros2 run gscam2 gscam_main
 ## Second bash
 
 docker exec -it gscam2 /bin/bash
+
+docker run --rm -it --name gscam2 -p 5600:5600/udp -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix:rw -v /work/my_ws:/work/my_ws gscam2:humble /bin/bash
+
+docker run --rm -it --name gscam2 -p 0.0.0.0:5600:5600/udp -e DISPLAY=host.docker.internal:0.0  gscam2:humble /bin/bash
